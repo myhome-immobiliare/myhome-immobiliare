@@ -287,7 +287,105 @@ const properties = {
       "Riscaldamento autonomo a gas naturale",
       "Box doppio compreso nel prezzo"
     ]
-  }
+  },
+
+  // ==========================================
+  // APPARTAMENTO CAMPO PARIGNANO - ASCOLI PICENO
+  // ==========================================
+
+  "appartamento-campo-parignano": {
+    id: "appartamento-campo-parignano",
+    title: "Trilocale con corte privata",
+    location: "Campo Parignano - Ascoli Piceno",
+    price: "€360.000",
+    subtitle: "Nuova residenza in classe A4 con corte esclusiva di 127 m²",
+    cover: "WhatsApp Image 2026-11-23 at 16.57.15 (4).jpeg",
+
+    stats: [
+      ["125 m²", "Superficie commerciale"],
+      ["100 m²", "Superficie interna"],
+      ["3", "Locali"],
+      ["2", "Bagni"],
+      ["127 m²", "Corte privata"],
+      ["A4", "Classe energetica"],
+      ["5 m²", "Fondaco"]
+    ],
+
+    images: [
+      "WhatsApp Image 2026-11-23 at 16.57.15 (4).jpeg",
+      "WhatsApp Image 2026-11-23 at 16.57.15 (3).jpeg",
+      "WhatsApp Image 2026-11-23 at 16.57.16 (2).jpeg",
+      "Immagine ChatGPT 24 nov 2026, 10_39_39.png",
+      "Output dell'analisi 6.png",
+      "Camera da letto e studio accogliente.png",
+      "Collage architettonico dell'Unità 1.png",
+      "01_Primo_Giardino.png",
+      "scheda_pagina_21_4x3.jpg",
+      "scheda_pagina_20_4x3.jpg",
+      "scheda_pagina_19_4x3.jpg"
+    ],
+
+    sections: [
+      {
+        title: "La proprietà",
+        paragraphs: [
+          "In Viale Marcello Federici, nel quartiere Campo Parignano di Ascoli Piceno, proponiamo una nuova residenza al piano rialzato, inserita in un edificio oggetto di un'importante ristrutturazione edilizia composto da sole tre unità immobiliari.",
+          "Una soluzione moderna ed efficiente, con un importante spazio esterno privato e vicina al centro storico e ai principali servizi."
+        ]
+      },
+      {
+        title: "Gli spazi interni",
+        paragraphs: [
+          "L'appartamento dispone di circa 100 m² interni ed è composto da soggiorno con cucina a vista, due ampie camere da letto e due bagni.",
+          "È inoltre presente un fondaco di circa 5 m² al piano seminterrato."
+        ]
+      },
+      {
+        title: "La corte privata",
+        paragraphs: [
+          "Il valore aggiunto della proprietà è la corte esclusiva di circa 127 m², uno spazio da vivere e personalizzare per momenti di relax, pranzi all'aperto o per creare un piacevole angolo verde.",
+          "L'accesso è garantito da un cancello carrabile indipendente, con possibilità di parcheggiare l'auto all'interno della corte."
+        ]
+      },
+      {
+        title: "Tecnologia ed efficienza energetica",
+        paragraphs: [
+          "La residenza è progettata in classe energetica A4 e dispone di pompa di calore per riscaldamento e raffrescamento, ventilconvettori con regolazione autonoma, impianto fotovoltaico da 8,25 kWp, infissi in PVC con vetrocamera e cappotto termico esterno da 12 cm."
+        ]
+      },
+      {
+        title: "Finiture personalizzabili",
+        paragraphs: [
+          "È possibile scegliere pavimenti, rivestimenti, sanitari, porte e colori, con il supporto di un architetto incluso nel progetto. Le finiture del pacchetto base sono comprese nel prezzo."
+        ]
+      },
+      {
+        title: "La posizione",
+        paragraphs: [
+          "L'immobile si trova nel quartiere Campo Parignano, in una posizione strategica: il centro storico è raggiungibile a piedi in circa cinque minuti, mentre negozi, supermercati e servizi sono nelle immediate vicinanze."
+        ]
+      }
+    ],
+
+    features: [
+      "Nuova costruzione in corso",
+      "Piano rialzato",
+      "100 m² di superficie interna",
+      "Corte privata di circa 127 m²",
+      "Due camere da letto",
+      "Due bagni",
+      "Soggiorno con cucina a vista",
+      "Fondaco di circa 5 m²",
+      "Classe energetica A4",
+      "Pompa di calore",
+      "Raffrescamento",
+      "Impianto fotovoltaico da 8,25 kWp",
+      "Infissi in PVC con vetrocamera",
+      "Cappotto termico",
+      "Possibilità di personalizzare le finiture",
+      "Posto auto nella corte"
+    ]
+  },
 
 };
 
