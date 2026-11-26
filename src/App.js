@@ -1589,7 +1589,7 @@ export default function App() {
               CHI SONO
             </p>
 
-            <h2 style={{ fontSize: "32px", margin: "0 0 8px" }}>
+            <h2 style={{ fontSize: "26px", margin: "0 0 8px" }}>
              Sandra Traini
             </h2>
 
