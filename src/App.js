@@ -408,7 +408,12 @@ const featured = [
     titolo: "Casale vista mare",
     info: "€370.000 · 250 m² · 4,7 ettari",
     property: "casale-cossignano"
-  }
+  }, {
+    img: "WhatsApp Image 2026-11-23 at 16.57.15 (4).jpeg",
+    titolo: "Trilocale con corte privata",
+    info: "€360.000 · 125 m² · Classe A4",
+    property: "appartamento-campo-parignano"
+  },
 ];/* =========================================================
    NAVBAR
    ========================================================= */
