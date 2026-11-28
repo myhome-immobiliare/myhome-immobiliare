@@ -304,7 +304,7 @@ const properties = {
     stats: [
       ["125 m²", "Superficie commerciale"],
       ["100 m²", "Superficie interna"],
-      ["3", "Locali"],
+             ["3", "Locali"],
       ["2", "Bagni"],
       ["127 m²", "Corte privata"],
       ["A4", "Classe energetica"],
@@ -387,6 +387,112 @@ const properties = {
     ]
   },
 
+  // ==========================================
+  // CASALE MONSAMPOLO DEL TRONTO
+  // ==========================================
+
+  "casale-monsampolo": {
+    id: "casale-monsampolo",
+    title: "Casale esclusivo con parco e terreno",
+    location: "Monsampolo del Tronto · Ascoli Piceno",
+    price: "€465.000",
+    subtitle: "Casale di charme con parco, uliveto e terreno di 3.600 m²",
+    cover: "MACE0917 copia(2).jpg",
+
+    stats: [
+      ["350 m²", "Superficie commerciale"],
+      ["15", "Locali"],
+      ["4", "Bagni"],
+      ["3.600 m²", "Terreno"],
+      ["90", "Piante di ulivo"],
+      ["2", "Annessi"]
+    ],
+
+    images: [
+      "MACE0917 copia(2).jpg",
+      "20240706_131551 copia 2(2).jpg",
+      "IMG30708 (2)(2).jpg",
+      "IMG30708 (4)(2).jpg",
+      "IMG30708 (5)(2).jpg",
+      "IMG30708 (13)(2).jpg",
+      "IMG30708 (16)(2).jpg",
+      "IMG30708 (17)(2).jpg",
+      "IMG30708 (19)(2).jpg",
+      "IMG30708 (22)(2).jpg",
+      "IMG30708 (21)(2).jpg",
+      "IMG30708 (23)(2).jpg",
+      "IMG30708 (25)(2).jpg",
+      "IMG30708 (26)(2).jpg"
+    ],
+
+    sections: [
+      {
+        title: "La proprietà",
+        paragraphs: [
+          "In posizione riservata nella campagna di Monsampolo del Tronto, proponiamo in vendita un affascinante casale di circa 350 m², immerso nel verde e circondato da una proprietà di circa 3.600 m².",
+          "Una dimora dal carattere autentico, nella quale gli elementi architettonici della tradizione marchigiana convivono con ambienti ampi e funzionali. Travi a vista, volte originali, mattoni e pietra raccontano la storia della casa.",
+          "Grazie alla generosa metratura e alla distribuzione degli ambienti su più livelli, la proprietà si presta a diverse soluzioni abitative e ricettive."
+        ]
+      },
+      {
+        title: "Gli ambienti interni",
+        paragraphs: [
+          "Il piano terra accoglie un'ampia zona giorno con soffitti a travi a vista, ingresso, cucina e sala da pranzo, oltre a una camera e un bagno. Di particolare fascino le originali volte a crociera.",
+          "Il primo piano, raggiungibile attraverso la caratteristica scala esterna marchigiana, ospita una cucina con balconcino, un soggiorno con camino e una zona notte composta da due camere, uno spazio studio e due bagni.",
+          "Al livello superiore si trovano ulteriori ambienti: uno studio, un soggiorno con camino, altre due camere e un bagno con lavanderia."
+        ]
+      },
+      {
+        title: "Il parco e il terreno",
+        paragraphs: [
+          "Il casale è circondato da un giardino di circa 2.500 m², arricchito da alberi secolari, piante ornamentali e una vegetazione rigogliosa che crea un'atmosfera di grande tranquillità.",
+          "La proprietà comprende circa 90 piante di ulivo, alberi da frutto tra cui fichi, ciliegi, albicocchi e kiwi, oltre a circa 20 palme.",
+          "Sono presenti punti acqua per l'irrigazione, un antico pozzo e cisterne per il recupero dell'acqua. Completano la proprietà ulteriori circa 1.100 m² di terreno agricolo."
+        ]
+      },
+      {
+        title: "Annessi e dotazioni",
+        paragraphs: [
+          "Sono presenti due fabbricati accessori in mattoni, utilizzabili come deposito e ricovero attrezzi.",
+          "La proprietà è interamente recintata e dotata di cancello elettrico. Il riscaldamento è autonomo a gas naturale; sono inoltre presenti infissi e pavimentazioni di buona qualità."
+        ]
+      },
+      {
+        title: "La posizione",
+        paragraphs: [
+          "Il casale si trova nella campagna di Monsampolo del Tronto, in una posizione tranquilla ma non isolata, con i principali servizi raggiungibili in circa un chilometro.",
+          "La costa adriatica dista circa 20 km, mentre le località montane e gli impianti sciistici sono raggiungibili in circa 40 km.",
+          "Una soluzione ideale per chi desidera vivere in una dimora di carattere, circondata dalla natura, oppure sviluppare un progetto di ospitalità."
+        ]
+      },
+      {
+        title: "Informazioni",
+        paragraphs: [
+          "Indice di prestazione energetica: 175 kWh/m² anno.",
+          "Il presente annuncio ha carattere puramente informativo e non costituisce elemento contrattuale. Le informazioni e le immagini riportate sono indicative e potranno essere soggette a verifica e variazione."
+        ]
+      }
+    ],
+
+    features: [
+      "Casale di circa 350 m²",
+      "15 locali",
+      "4 bagni",
+      "Distribuito su più livelli",
+      "Volte originali e travi a vista",
+      "Due camini",
+      "Giardino di circa 2.500 m²",
+      "Terreno agricolo di circa 1.100 m²",
+      "Circa 90 piante di ulivo",
+      "Alberi da frutto e piante ornamentali",
+      "Due annessi in mattoni",
+      "Antico pozzo e cisterne di recupero acqua",
+      "Proprietà recintata",
+      "Cancello elettrico",
+      "Riscaldamento autonomo a gas naturale"
+    ]
+  },
+
 };
 
 
@@ -413,6 +519,12 @@ const featured = [
     titolo: "Trilocale con corte privata",
     info: "€360.000 · 125 m² · Classe A4",
     property: "appartamento-campo-parignano"
+  },
+  {
+    img: "MACE0917 copia(2).jpg",
+    titolo: "Casale esclusivo con parco e terreno",
+    info: "€465.000 · 350 m² · 3.600 m² di terreno",
+    property: "casale-monsampolo"
   },
 ];/* =========================================================
    NAVBAR
@@ -1088,7 +1200,7 @@ export default function App() {
       return (
         <PropertyPage
           property={property}
-          setSelectedProperty={
+                 setSelectedProperty={
             setSelectedProperty
           }
           menuOpen={menuOpen}
@@ -1326,7 +1438,7 @@ export default function App() {
             {/* SERVIZI */}
 
 
-   
+
 
       <section
         id="servizi"
