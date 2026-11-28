@@ -397,7 +397,7 @@ const properties = {
     location: "Monsampolo del Tronto · Ascoli Piceno",
     price: "€465.000",
     subtitle: "Casale di charme con parco, uliveto e terreno di 3.600 m²",
-    cover: "MACE0917 copia.jpg",
+    cover:"MACE0917 copia.jpg",
 
     stats: [
       ["350 m²", "Superficie commerciale"],
