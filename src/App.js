@@ -510,7 +510,7 @@ const featured = [
     property: "appartamento-san-benedetto"
   },
   {
-    img: "20250930_092911.jpg",
+    img: "Photo_20251006140452.jpg",
     titolo: "Casale vista mare",
     info: "€370.000 · 250 m² · 4,7 ettari",
     property: "casale-cossignano"
@@ -521,7 +521,7 @@ const featured = [
     property: "appartamento-campo-parignano"
   },
   {
-    img: "MACE0917 copia(2).jpg",
+    img: "MACE0917 copia.jpg",
     titolo: "Casale esclusivo con parco e terreno",
     info: "€465.000 · 350 m² · 3.600 m² di terreno",
     property: "casale-monsampolo"
