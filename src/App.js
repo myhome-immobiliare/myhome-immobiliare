@@ -493,6 +493,77 @@ const properties = {
     ]
   },
 
+  /* =======================================================
+     ATTICO DUPLEX CAMPO PARIGNANO
+     ======================================================= */
+
+  "attico-duplex-campo-parignano": {
+    id: "attico-duplex-campo-parignano",
+    title: "Attico duplex con terrazzo esclusivo",
+    location: "Campo Parignano · Ascoli Piceno",
+    price: "€700.000",
+    subtitle: "287 m² commerciali · Terrazzo esclusivo di 148 m²",
+    cover: "Terrazza urbana mediterranea al sole.png",
+
+    stats: [
+      ["287 m²", "Superficie commerciale"],
+      ["268 m²", "Superficie abitativa circa"],
+      ["5", "Locali"],
+      ["3", "Bagni"],
+      ["148 m²", "Terrazzo esclusivo"],
+      ["2", "Posti auto"],
+      ["14 m²", "Cantina/ripostiglio circa"],
+      ["A4", "Classe energetica"]
+    ],
+
+    images: [
+      "Terrazza urbana mediterranea al sole.png"
+    ],
+
+    sections: [
+      {
+        title: "La proprietà",
+        paragraphs: [
+          "Nel quartiere Campo Parignano, ad Ascoli Piceno, proponiamo in vendita un esclusivo attico duplex di ampia metratura, caratterizzato da ambienti generosi e da uno straordinario terrazzo privato.",
+          "Una soluzione di pregio, ideale per chi desidera spazi importanti, comfort e la possibilità di personalizzare le finiture."
+        ]
+      },
+      {
+        title: "Gli spazi e il terrazzo",
+        paragraphs: [
+          "L'abitazione si sviluppa su due livelli e dispone di circa 268 m² di superficie abitativa.",
+          "Il vero elemento distintivo è il terrazzo esclusivo di circa 148 m², uno spazio esterno importante da vivere e personalizzare."
+        ]
+      },
+      {
+        title: "Dotazioni e personalizzazione",
+        paragraphs: [
+          "La proprietà comprende due posti auto e una cantina/ripostiglio di circa 14 m².",
+          "Le finiture sono personalizzabili, offrendo la possibilità di definire gli ambienti secondo il proprio gusto."
+        ]
+      },
+      {
+        title: "La posizione",
+        paragraphs: [
+          "L'immobile si trova nel quartiere Campo Parignano, ad Ascoli Piceno, in una zona apprezzata per la vicinanza al centro storico e ai principali servizi."
+        ]
+      }
+    ],
+
+    features: [
+      "Attico duplex",
+      "287 m² commerciali",
+      "Circa 268 m² abitativi",
+      "Terrazzo esclusivo di circa 148 m²",
+      "5 locali",
+      "3 bagni",
+      "2 posti auto",
+      "Cantina/ripostiglio di circa 14 m²",
+      "Classe energetica A4",
+      "Finiture personalizzabili"
+    ]
+  },
+
 };
 
 
@@ -525,6 +596,13 @@ const featured = [
     titolo: "Casale esclusivo con parco e terreno",
     info: "€465.000 · 350 m² · 3.600 m² di terreno",
     property: "casale-monsampolo"
+  },
+
+    {
+    img: "Terrazza urbana mediterranea al sole.png",
+    titolo: "Attico duplex con terrazzo esclusivo",
+    info: "€700.000 · 287 m² · Terrazzo 148 m²",
+    property: "attico-duplex-campo-parignano"
   },
 ];/* =========================================================
    NAVBAR
