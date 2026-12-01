@@ -16,6 +16,8 @@ const properties = {
     location: "Montalto delle Marche · Ascoli Piceno",
     comune: "Montalto delle Marche",
     provincia: "Ascoli Piceno",
+    tipologia: "villa",
+    contratto: "vendite",
     price: "€750.000",
     subtitle: "Dimora in pietra completamente ristrutturata",
     cover: "IMG20260730105350 copia.jpg",
@@ -115,8 +117,10 @@ const properties = {
     id: "appartamento-san-benedetto",
     title: "Appartamento moderno",
     location: "San Benedetto del Tronto · Ascoli Piceno",
-     comune: "San benedetto del Tronto",
+     comune: "San Benedetto del Tronto",
      provincia: "Ascoli Piceno",
+    tipologia: "appartamento",
+    contratto: "vendite",
     price: "€360.000",
     subtitle: "Classe A4 · 100 m² · Ascensore · Garage",
     cover: "20260420_112105.jpg",
@@ -211,6 +215,8 @@ const properties = {
     location: "Cossignano · Ascoli Piceno",
      comune: "Cossignano",
 provincia: "Ascoli Piceno",
+    tipologia: "casale",
+    contratto: "vendite",
     price: "€370.000",
     subtitle: "Casale in mattoni ristrutturato · 4,7 ettari",
     cover: "20250930_092911.jpg",
@@ -303,8 +309,10 @@ provincia: "Ascoli Piceno",
     id: "appartamento-campo-parignano",
     title: "Trilocale con corte privata",
     location: "Campo Parignano - Ascoli Piceno",
-     comune: "Ascoli pIceno",
+     comune: "Ascoli Piceno",
 provincia: "Ascoli Piceno",
+    tipologia: "appartamento",
+    contratto: "vendite",
     price: "€360.000",
     subtitle: "Nuova residenza in classe A4 con corte esclusiva di 127 m²",
     cover: "WhatsApp Image 2026-11-23 at 16.57.15 (4).jpeg",
@@ -405,6 +413,8 @@ provincia: "Ascoli Piceno",
     location: "Monsampolo del Tronto · Ascoli Piceno",
      comune: "Monsampolo",
     provincia: "Ascoli Piceno",
+    tipologia: "casale",
+    contratto: "vendite",
     price: "€465.000",
     subtitle: "Casale di charme con parco, uliveto e terreno di 3.600 m²",
     cover:"MACE0917 copia.jpg",
@@ -511,8 +521,10 @@ provincia: "Ascoli Piceno",
     id: "attico-duplex-campo-parignano",
     title: "Attico duplex con terrazzo esclusivo",
     location: "Campo Parignano · Ascoli Piceno",
-     comune: "Ascoli pIceno",
+     comune: "Ascoli Piceno",
 provincia: "Ascoli Piceno",
+    tipologia: "attico",
+    contratto: "vendite",
     price: "€700.000",
     subtitle: "287 m² commerciali · Terrazzo esclusivo di 148 m²",
     cover: "Terrazza urbana mediterranea al sole.png",
@@ -1275,8 +1287,75 @@ export default function App() {
     selectedProperty,
     setSelectedProperty
   ] = useState(null);
- const [provinciaSelezionata, setProvinciaSelezionata] = useState("");
+
+  // Filtri della ricerca immobili
+  const [contrattoSelezionato, setContrattoSelezionato] = useState("vendite");
+  const [provinciaSelezionata, setProvinciaSelezionata] = useState("");
   const [comuneSelezionato, setComuneSelezionato] = useState("");
+  const [tipologiaSelezionata, setTipologiaSelezionata] = useState("tutte");
+  const [ricercaEseguita, setRicercaEseguita] = useState(false);
+
+  const tuttiGliImmobili = Object.values(properties);
+
+  // Il menu dei comuni mostra quelli presenti negli immobili della provincia scelta.
+  const comuniDisponibili = [
+    ...new Set(
+      tuttiGliImmobili
+        .filter(immobile =>
+          !provinciaSelezionata ||
+          immobile.provincia === provinciaSelezionata
+        )
+        .map(immobile => immobile.comune)
+        .filter(Boolean)
+    )
+  ].sort((a, b) => a.localeCompare(b, "it"));
+
+  const immobiliFiltrati = tuttiGliImmobili.filter(immobile => {
+    const provinciaCompatibile =
+      !provinciaSelezionata ||
+      immobile.provincia === provinciaSelezionata;
+
+    const comuneCompatibile =
+      !comuneSelezionato ||
+      immobile.comune?.toLocaleLowerCase("it") ===
+        comuneSelezionato.toLocaleLowerCase("it");
+
+    const contrattoCompatibile =
+      !contrattoSelezionato ||
+      immobile.contratto === contrattoSelezionato;
+
+    const tipologiaCompatibile =
+      tipologiaSelezionata === "tutte" ||
+      immobile.tipologia === tipologiaSelezionata;
+
+    return (
+      provinciaCompatibile &&
+      comuneCompatibile &&
+      contrattoCompatibile &&
+      tipologiaCompatibile
+    );
+  });
+
+  const immobiliDaMostrare = ricercaEseguita
+    ? immobiliFiltrati.map(immobile => ({
+        ...immobile,
+        immagineCard: immobile.cover,
+        titoloCard: immobile.title,
+        infoCard: `${immobile.location} · ${immobile.price}`
+      }))
+    : featured
+        .map(casa => {
+          const immobile = properties[casa.property];
+          return immobile
+            ? {
+                ...immobile,
+                immagineCard: casa.img,
+                titoloCard: casa.titolo,
+                infoCard: casa.info
+              }
+            : null;
+        })
+        .filter(Boolean);
 
   /* =======================================================
      PAGINA IMMOBILE
@@ -1360,59 +1439,69 @@ export default function App() {
 
             <select
               className="search-select"
-              defaultValue="vendite"
+              value={contrattoSelezionato}
+              onChange={event => setContrattoSelezionato(event.target.value)}
+              aria-label="Tipo di contratto"
             >
-              <option value="vendite">
-                Vendite
-              </option>
-
-              <option value="affitti">
-                Affitti
-              </option>
+              <option value="vendite">Vendite</option>
+              <option value="affitti">Affitti</option>
             </select>
-
 
             <select
               className="search-select"
-              defaultValue="tutte"
+              value={provinciaSelezionata}
+              onChange={event => {
+                setProvinciaSelezionata(event.target.value);
+                setComuneSelezionato("");
+                setRicercaEseguita(false);
+              }}
+              aria-label="Provincia"
             >
-
-              <option value="tutte">
-                Tutte le tipologie
-              </option>
-
-              <option value="appartamento">
-                Appartamento
-              </option>
-
-              <option value="villa">
-                Villa
-              </option>
-
-              <option value="attico">
-                Attico
-              </option>
-
-              <option value="casale">
-                Casale
-              </option>
-
-              <option value="monolocale">
-                Monolocale
-              </option>
-
+              <option value="">Tutte le province</option>
+              <option value="Ascoli Piceno">Ascoli Piceno</option>
+              <option value="Teramo">Teramo</option>
+              <option value="Fermo">Fermo</option>
             </select>
 
+            <select
+              className="search-select"
+              value={comuneSelezionato}
+              onChange={event => setComuneSelezionato(event.target.value)}
+              disabled={!provinciaSelezionata || comuniDisponibili.length === 0}
+              aria-label="Comune"
+            >
+              <option value="">Tutti i comuni</option>
+              {comuniDisponibili.map(comune => (
+                <option key={comune} value={comune}>
+                  {comune}
+                </option>
+              ))}
+            </select>
 
-            <input
-              className="search-input"
-              type="text"
-              placeholder="Città, indirizzo o CAP"
-            />
-
+            <select
+              className="search-select"
+              value={tipologiaSelezionata}
+              onChange={event => setTipologiaSelezionata(event.target.value)}
+              aria-label="Tipologia immobile"
+            >
+              <option value="tutte">Tutte le tipologie</option>
+              <option value="appartamento">Appartamento</option>
+              <option value="villa">Villa</option>
+              <option value="attico">Attico</option>
+              <option value="casale">Casale</option>
+              <option value="locale commerciale">Locale commerciale</option>
+            </select>
 
             <button
               className="search-button"
+              onClick={() => {
+                setRicercaEseguita(true);
+                setTimeout(() => {
+                  document
+                    .getElementById("immobili")
+                    ?.scrollIntoView({ behavior: "smooth" });
+                }, 100);
+              }}
             >
               Cerca
             </button>
@@ -1433,93 +1522,86 @@ export default function App() {
 
         <section className="container">
 
+          {ricercaEseguita && (
+            <h2 style={{ margin: "0 0 20px" }}>
+              Risultati della ricerca ({immobiliFiltrati.length})
+            </h2>
+          )}
+
           <div className="cards-grid">
 
-            {featured.map(
-              (casa, index) => (
+            {immobiliDaMostrare.map(immobile => (
 
-                <article
-                  key={index}
-                  className="card"
-                  onClick={() => {
+              <article
+                key={immobile.id}
+                className="card"
+                onClick={() => {
+                  setSelectedProperty(immobile.id);
+                  window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                  });
+                }}
+                style={{ cursor: "pointer" }}
+              >
 
-                    if (casa.property) {
-
-                      setSelectedProperty(
-                        casa.property
-                      );
-
-                      window.scrollTo({
-                        top: 0,
-                        behavior: "smooth"
-                      });
-
-                    }
-
-                  }}
+                <div
+                  className="card-media"
                   style={{
-                    cursor:
-                      casa.property
-                        ? "pointer"
-                        : "default"
+                    aspectRatio: "16/9",
+                    background: "#f3f4f6"
                   }}
                 >
-
-                  <div
-                    className="card-media"
+                  <img
+                    src={`/${encodeURI(immobile.immagineCard)}`}
+                    alt={immobile.titoloCard}
                     style={{
-                      aspectRatio: "16/9",
-                      background: "#f3f4f6"
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover"
                     }}
-                  >
+                  />
+                </div>
 
-                    <img
-                      src={`/${encodeURI(
-                        casa.img
-                      )}`}
-                      alt={casa.titolo}
-                      style={{
-                        width: "100%",
-                        height: "100%",
-                        objectFit: "cover"
-                      }}
-                    />
+                <div style={{ padding: "18px" }}>
+                  <h3 style={{ margin: "0 0 8px" }}>
+                    {immobile.titoloCard}
+                  </h3>
 
-                  </div>
+                  <p style={{ margin: 0, color: "#666" }}>
+                    {immobile.infoCard}
+                  </p>
+                </div>
 
+              </article>
 
-                  <div
-                    style={{
-                      padding: "18px"
-                    }}
-                  >
-
-                    <h3
-                      style={{
-                        margin:
-                          "0 0 8px"
-                      }}
-                    >
-                      {casa.titolo}
-                    </h3>
-
-                    <p
-                      style={{
-                        margin: 0,
-                        color: "#666"
-                      }}
-                    >
-                      {casa.info}
-                    </p>
-
-                  </div>
-
-                </article>
-
-              )
-            )}
+            ))}
 
           </div>
+
+          {ricercaEseguita && immobiliFiltrati.length === 0 && (
+            <p style={{ textAlign: "center", padding: "25px 10px" }}>
+              Non ci sono immobili che corrispondono ai filtri selezionati.
+              Prova a modificare la ricerca.
+            </p>
+          )}
+
+          {ricercaEseguita && (
+            <div style={{ textAlign: "center", marginTop: "24px" }}>
+              <button
+                className="search-button"
+                onClick={() => {
+                  setRicercaEseguita(false);
+                  setContrattoSelezionato("vendite");
+                  setProvinciaSelezionata("");
+                  setComuneSelezionato("");
+                  setTipologiaSelezionata("tutte");
+                }}
+              >
+                Mostra immobili in evidenza
+              </button>
+            </div>
+          )}
 
         </section>
 
