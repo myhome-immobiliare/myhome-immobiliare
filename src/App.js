@@ -1847,7 +1847,7 @@ export default function App() {
         >
           <div style={{ flex: "1 1 300px", maxWidth: "420px" }}>
             <img
-            src="/ritratto-elegante-bracciale-dorato.png"
+            src="/Ritratto elegante con bracciale dorato.png"
               alt="Sandra Traini, agente immobiliare"
               style={{
                 width: "100%",
