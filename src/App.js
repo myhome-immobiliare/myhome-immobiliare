@@ -1275,7 +1275,8 @@ export default function App() {
     selectedProperty,
     setSelectedProperty
   ] = useState(null);
-
+ const [provinciaSelezionata, setProvinciaSelezionata] = useState("");
+  const [comuneSelezionato, setComuneSelezionato] = useState("");
 
   /* =======================================================
      PAGINA IMMOBILE
